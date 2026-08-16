@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="A beginner-friendly Student Council Creative Lab for learning HTML, CSS, JavaScript, and GitHub Pages." />
+  <title>Student Council Creative Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Student Council Creative Lab home">✨ Council Creative Lab</a>
+    <nav aria-label="Main navigation">
+      <a href="#hq">My HQ</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#poll">Poll</a>
+      <a href="#lab">Website Lab</a>
+      <a href="#missions">Missions</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR FIRST GITHUB PROJECT</p>
+        <h1>Build something people at school would actually want to use.</h1>
+        <p class="hero-copy">Change the colors. Add an event. Make a poll. Break something. Fix it. Every change is a tiny coding lesson.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#lab">Open the Website Lab</a>
+          <button class="button secondary" id="surpriseBtn" type="button">Give me a coding challenge 🎲</button>
+        </div>
+        <p class="challenge" id="challengeText" aria-live="polite"></p>
+      </div>
+      <div class="hero-card" aria-label="Quick start card">
+        <div class="sticker">START HERE</div>
+        <h2>3 tiny wins</h2>
+        <ol>
+          <li>Change your name or motto below.</li>
+          <li>Pick a new theme.</li>
+          <li>Edit the Website Lab and click Preview.</li>
+        </ol>
+        <p>Then commit your change on GitHub. 🎉</p>
+      </div>
+    </section>
+
+    <section class="panel" id="hq">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MISSION 01</p>
+          <h2>Make this your Student Council HQ</h2>
+        </div>
+        <span class="code-chip">HTML + JavaScript</span>
+      </div>
+
+      <div class="two-column">
+        <div class="card">
+          <label for="displayName">Your display name or nickname</label>
+          <input id="displayName" maxlength="30" placeholder="Example: Ava" />
+
+          <label for="motto">Your council motto</label>
+          <input id="motto" maxlength="80" placeholder="Example: Make school more fun." />
+
+          <button class="button primary" id="saveProfile" type="button">Save my HQ</button>
+          <p class="tiny-note">This saves only in this browser. Nothing is sent anywhere.</p>
+        </div>
+
+        <div class="profile-preview">
+          <span class="avatar" aria-hidden="true">⭐</span>
+          <p class="eyebrow">STUDENT COUNCIL</p>
+          <h3 id="profileName">Future Leader</h3>
+          <p id="profileMotto">Make school better, one idea at a time.</p>
+        </div>
+      </div>
+
+      <div class="theme-row" aria-label="Choose a theme">
+        <span>Pick a vibe:</span>
+        <button class="theme-button" data-theme="berry" type="button">🍓 Berry</button>
+        <button class="theme-button" data-theme="ocean" type="button">🌊 Ocean</button>
+        <button class="theme-button" data-theme="sunny" type="button">☀️ Sunny</button>
+        <button class="theme-button" data-theme="midnight" type="button">🌙 Midnight</button>
+      </div>
+    </section>
+
+    <section class="panel" id="ideas">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MISSION 02</p>
+          <h2>Idea Board</h2>
+          <p>Add school-improvement ideas. They stay on this device so it is safe to experiment.</p>
+        </div>
+        <span class="code-chip">Arrays + localStorage</span>
+      </div>
+
+      <form id="ideaForm" class="idea-form">
+        <label class="sr-only" for="ideaInput">New idea</label>
+        <input id="ideaInput" maxlength="100" placeholder="More spirit days? Better lunch music? Kindness wall?" required />
+        <button class="button primary" type="submit">Add idea +</button>
+      </form>
+      <ul id="ideaList" class="idea-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel" id="poll">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MISSION 03</p>
+          <h2>Mini Poll</h2>
+          <p>This is a pretend poll stored only in your browser—not a real school voting system.</p>
+        </div>
+        <span class="code-chip">Buttons + events</span>
+      </div>
+
+      <div class="poll-grid" id="pollOptions">
+        <button class="poll-option" data-choice="Pajama Day" type="button"><span>😴</span>Pajama Day <strong>0</strong></button>
+        <button class="poll-option" data-choice="Anything But a Backpack" type="button"><span>🛒</span>Anything But a Backpack <strong>0</strong></button>
+        <button class="poll-option" data-choice="Decades Day" type="button"><span>🪩</span>Decades Day <strong>0</strong></button>
+        <button class="poll-option" data-choice="School Color Day" type="button"><span>🎨</span>School Color Day <strong>0</strong></button>
+      </div>
+      <div class="poll-footer">
+        <p id="pollMessage" aria-live="polite">Click one to cast a pretend vote.</p>
+        <button class="text-button" id="resetPoll" type="button">Reset poll</button>
+      </div>
+    </section>
+
+    <section class="panel lab-panel" id="lab">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MISSION 04 — THE FUN ONE</p>
+          <h2>Website Lab</h2>
+          <p>Edit real HTML and CSS, then click Preview. You cannot hurt anything here.</p>
+        </div>
+        <span class="code-chip">HTML + CSS</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="editor-column">
+          <div class="editor-heading">
+            <label for="htmlEditor">HTML</label>
+            <span>What the page says</span>
+          </div>
+          <textarea id="htmlEditor" spellcheck="false"><h1>Student Council Rocks! ✨</h1>
+<p>My idea: make Friday lunches more fun.</p>
+<button>Vote for my idea!</button></textarea>
+
+          <div class="editor-heading">
+            <label for="cssEditor">CSS</label>
+            <span>How the page looks</span>
+          </div>
+          <textarea id="cssEditor" spellcheck="false">body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px;
+  background: lavenderblush;
+  color: #2c163f;
+}
+
+button {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 0;
+  font-weight: bold;
+}</textarea>
+
+          <div class="lab-actions">
+            <button class="button primary" id="previewBtn" type="button">Preview my code ▶</button>
+            <button class="button secondary" id="resetLab" type="button">Reset example</button>
+          </div>
+        </div>
+
+        <div class="preview-column">
+          <div class="browser-bar"><span></span><span></span><span></span><strong>my-awesome-site</strong></div>
+          <iframe id="previewFrame" title="Live website preview" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+
+      <details class="hint-box">
+        <summary>Need an easy first experiment?</summary>
+        <p>Try changing <code>lavenderblush</code> to <code>lightblue</code>. Then change the words inside the <code>&lt;h1&gt;</code>.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="event">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BONUS MISSION</p>
+          <h2>Event Countdown</h2>
+          <p>Choose any event you are excited about.</p>
+        </div>
+        <span class="code-chip">Dates + math</span>
+      </div>
+
+      <div class="event-builder">
+        <div>
+          <label for="eventName">Event name</label>
+          <input id="eventName" maxlength="50" placeholder="Fall Dance" />
+        </div>
+        <div>
+          <label for="eventDate">Date</label>
+          <input id="eventDate" type="date" />
+        </div>
+        <button class="button primary" id="saveEvent" type="button">Start countdown</button>
+      </div>
+      <div class="countdown-card">
+        <p id="eventLabel">Pick an event above</p>
+        <strong id="daysLeft">—</strong>
+        <span>days to go</span>
+      </div>
+    </section>
+
+    <section class="panel" id="missions">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LEVEL UP</p>
+          <h2>Your first 10 GitHub missions</h2>
+        </div>
+        <span class="code-chip">Git + GitHub</span>
+      </div>
+      <ol class="mission-list">
+        <li><strong>Claim it:</strong> change the website title to your name.</li>
+        <li><strong>Style it:</strong> invent a fifth color theme.</li>
+        <li><strong>Say it:</strong> change the four poll choices.</li>
+        <li><strong>Commit it:</strong> save with a message like <code>made the site mine</code>.</li>
+        <li><strong>Publish it:</strong> turn on GitHub Pages.</li>
+        <li><strong>Break it:</strong> delete a bracket, see what happens, then undo it.</li>
+        <li><strong>Add it:</strong> create one new button.</li>
+        <li><strong>Research it:</strong> ask AI what one line of code does before changing it.</li>
+        <li><strong>Branch out:</strong> make a branch called <code>new-look</code>.</li>
+        <li><strong>Show it:</strong> make one feature useful for student council.</li>
+      </ol>
+      <p class="tiny-note">Important: Never put your home address, phone number, school schedule, passwords, API keys, or other private information in a public GitHub repository.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built to be changed. 💡 Open <strong>START_HERE.md</strong> in the repository when you are ready for the next mission.</p>
+  </footer>
+
+  <div id="confettiLayer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
